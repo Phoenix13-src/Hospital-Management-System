@@ -3,6 +3,7 @@ package com.dev.hms.controller;
 import com.dev.hms.models.Patients;
 import com.dev.hms.service.PatientService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,9 +16,10 @@ public class PatientController {
     PatientService patientService;
 
     @GetMapping("/getAllPatients")
-    public List<Patients> getAllPatients() {
+    public Page<Patients> getAllPatients(@RequestParam(defaultValue = "0") int page,
+                                         @RequestParam(defaultValue = "2") int size) {
         System.out.println("Fetching all patients");
-        return patientService.getAllPatient();
+        return patientService.getAllPatient(page, size);
     }
 
     @PostMapping("/createPatient")
@@ -33,9 +35,9 @@ public class PatientController {
     }
 
     @PutMapping("/{id}")
-    public Patients updatePatient(@PathVariable Long id) {
+    public Patients updatePatient(@PathVariable Long id, Patients patient) {
         System.out.println("Updating patient by id " + id);
-        return patientService.updatePatient(id);
+        return patientService.updatePatient(id, patient);
     }
 
     @DeleteMapping

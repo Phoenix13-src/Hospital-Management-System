@@ -18,6 +18,6 @@ public class Appointment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private Long patientId;
-    private long doctorId;
+    private Long doctorId;
     private String date;
 }
